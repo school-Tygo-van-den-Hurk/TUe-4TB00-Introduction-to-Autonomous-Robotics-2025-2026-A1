@@ -1,7 +1,7 @@
 # linear_forward.py
 import numpy as np
 
-def linear_forward(A, W, b):
+def linear_forward(A: np.typing.NDArray, W: np.typing.NDArray, b: np.typing.NDArray) -> np.typing.NDArray:
     """
     Compute one linear (fully-connected) layer.
 
@@ -13,5 +13,4 @@ def linear_forward(A, W, b):
     Returns:
         Z: Output array of shape (batch_size, n_out)
     """
-    # TODO
-    raise NotImplementedError
+    return A @ W + b

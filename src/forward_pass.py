@@ -1,10 +1,14 @@
 # forward_pass.py
+from typing import List, Dict, Tuple
 import numpy as np
 from src.linear_forward import linear_forward
 from src.relu import relu
 from src.sigmoid import sigmoid
 
-def forward_pass(X, params):
+def forward_pass(
+    X: np.typing.NDArray,
+    params: List[Dict[str, object]]
+)-> Tuple[np.typing.NDArray, List[Tuple[np.typing.NDArray, np.typing.NDArray]]]:
     """
     Compute the full forward pass through a multi-layer neural network.
 
@@ -27,11 +31,18 @@ def forward_pass(X, params):
         activation = layer['activation']
         A_in       = A
 
-        # TODO: compute Z using linear_forward
-        Z = None
+        Z = linear_forward(A_in, W, b)
 
-        # TODO: apply the correct activation function
-        A = None
+        if activation == 'relu': 
+            A = relu(Z)
+        elif activation == 'sigmoid':
+            A = sigmoid(Z)
+        elif activation == 'linear':
+            A = Z
+        else: raise ValueError(
+            "Expected 'activation' to be one of 'relu', 'sigmoid', or 'linear',"
+            + f" but found: '{activation}'."
+        )
 
         cache.append((A_in, Z))
 

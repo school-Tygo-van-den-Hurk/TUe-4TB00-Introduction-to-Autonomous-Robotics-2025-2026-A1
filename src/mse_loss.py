@@ -1,7 +1,7 @@
 # mse_loss.py
 import numpy as np
 
-def mse_loss(y_pred, y_true):
+def mse_loss(y_pred: np.typing.NDArray, y_true: np.typing.NDArray) -> np.typing.NDArray:
     """
     Compute mean squared error loss.
 
@@ -12,5 +12,10 @@ def mse_loss(y_pred, y_true):
     Returns:
         loss: Scalar MSE loss
     """
-    # TODO
-    raise NotImplementedError
+    n = y_pred.size
+    sum_of_squared_diff = np.array([
+        (y_hat - y_true[index])**2 for index, y_hat in enumerate(y_pred)
+    ]).sum()
+
+    l = (1 / n) * sum_of_squared_diff
+    return l

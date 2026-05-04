@@ -1,7 +1,7 @@
 # sigmoid.py
 import numpy as np
 
-def sigmoid(Z):
+def sigmoid(Z: np.typing.NDArray) -> np.typing.NDArray:
     """
     Apply the sigmoid activation elementwise.
 
@@ -11,5 +11,4 @@ def sigmoid(Z):
     Returns:
         A: Output array, same shape as Z, values in (0, 1)
     """
-    # TODO
-    raise NotImplementedError
+    return 1 / (1 + np.exp(-Z))
