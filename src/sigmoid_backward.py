@@ -1,7 +1,8 @@
 # sigmoid_backward.py
 import numpy as np
+from src.sigmoid import sigmoid
 
-def sigmoid_backward(dA, Z):
+def sigmoid_backward(dA: np.typing.NDArray, Z: np.typing.NDArray) -> np.typing.NDArray:
     """
     Backpropagate through sigmoid.
 
@@ -12,5 +13,6 @@ def sigmoid_backward(dA, Z):
     Returns:
         dZ: Gradient of loss w.r.t. Z, same shape as dA
     """
-    # TODO
-    raise NotImplementedError
+    sigmoid_of_Z = sigmoid(Z)
+    dZ = dA * sigmoid_of_Z * (1 - sigmoid_of_Z)
+    return dZ

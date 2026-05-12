@@ -1,7 +1,8 @@
 # relu_backward.py
 import numpy as np
+from src.forward_pass import forward_pass
 
-def relu_backward(dA, Z):
+def relu_backward(dA: np.typing.NDArray, Z: np.typing.NDArray) -> np.typing.NDArray:
     """
     Backpropagate through ReLU.
 
@@ -12,5 +13,5 @@ def relu_backward(dA, Z):
     Returns:
         dZ: Gradient of loss w.r.t. Z, same shape as dA
     """
-    # TODO
-    raise NotImplementedError
+    dZ = dA * (Z > 0)
+    return dZ
