@@ -1,6 +1,6 @@
 import numpy as np
 
-def softmax(Z):
+def softmax(Z: np.typing.NDArray) -> np.typing.NDArray:
     """
     Softmax activation function.
 
@@ -10,6 +10,6 @@ def softmax(Z):
     Returns:
         A: Softmax probabilities, same shape as Z. Each row sums to 1.
     """
-    # TODO: compute the softmax of Z in a numerically stable way.
-
-    return None
+    Z_shifted = Z - Z.max(axis=1, keepdims=True)
+    Z_exp = np.exp(Z_shifted)
+    return Z_exp / Z_exp.sum(axis=1, keepdims=True)

@@ -1,7 +1,7 @@
 # src/cross_entropy_loss.py
 import numpy as np
 
-def cross_entropy_loss(Y_pred, Y_true):
+def cross_entropy_loss(Y_pred: np.typing.NDArray, Y_true: np.typing.NDArray) -> np.typing.NDArray:
     """
     Compute average cross-entropy loss.
 
@@ -12,6 +12,9 @@ def cross_entropy_loss(Y_pred, Y_true):
     Returns:
         loss: Scalar
     """
-    # TODO: compute the average cross-entropy loss over the batch.
-    
-    return None
+    Y_true_idx = np.argmax(Y_true, axis=1)
+
+    N = Y_pred.shape[0]
+    correct_probs = Y_pred[np.arange(N), Y_true_idx]
+
+    return -np.sum(np.log(correct_probs)) / N
